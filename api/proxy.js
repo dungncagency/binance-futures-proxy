@@ -1,6 +1,10 @@
 export default async function handler(req, res) {
-  const path = req.url.replace(/^\/api\/proxy/, '');
-  const targetUrl = `https://fapi.binance.com${path}`;
+  const url = new URL(req.url, `https://${req.headers.host}`);
+  const targetPath = url.searchParams.get('path') || '';
+  url.searchParams.delete('path');
+
+  const queryString = url.searchParams.toString();
+  const targetUrl = `https://fapi.binance.com${targetPath}${queryString ? '?' + queryString : ''}`;
 
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
