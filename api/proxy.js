@@ -4,7 +4,11 @@ export default async function handler(req, res) {
   url.searchParams.delete('path');
 
   const queryString = url.searchParams.toString();
-  const targetUrl = `https://fapi.binance.com${targetPath}${queryString ? '?' + queryString : ''}`;
+  const targetHost = targetPath.startsWith('/fapi')
+    ? 'https://fapi.binance.com'
+    : 'https://api.binance.com';
+
+  const targetUrl = `${targetHost}${targetPath}${queryString ? '?' + queryString : ''}`;
 
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
